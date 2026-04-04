@@ -42,7 +42,7 @@ export default function About() {
         >
           {/* Titre */}
           <motion.div variants={itemVariants}>
-            <h2 className="text-5xl md:text-6xl lg:text-7xl font-bold leading-[1.1] tracking-tight mb-8">
+            <h2 className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold leading-[1.1] tracking-tight mb-6 md:mb-8">
               Une expérience
               <br />
               photo unique,

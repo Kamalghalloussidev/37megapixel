@@ -70,7 +70,7 @@ export default function Services() {
           transition={{ duration: 0.8, ease: [0.6, 0.05, 0.01, 0.9] }}
           className="mb-16 lg:mb-24"
         >
-          <h2 className="text-5xl md:text-6xl lg:text-7xl font-bold leading-[1.1] tracking-tight">
+          <h2 className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold leading-[1.1] tracking-tight">
             Nos prestations
           </h2>
         </motion.div>

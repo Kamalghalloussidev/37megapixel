@@ -57,10 +57,10 @@ export default function Portfolio() {
           transition={{ duration: 0.8, ease: [0.6, 0.05, 0.01, 0.9] }}
           className="mb-16"
         >
-          <h2 className="text-5xl md:text-6xl lg:text-7xl font-bold leading-[1.1] tracking-tight mb-6">
+          <h2 className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold leading-[1.1] tracking-tight mb-4 md:mb-6">
             Portfolio
           </h2>
-          <p className="text-xl text-gray-400 max-w-2xl">
+          <p className="text-lg sm:text-xl text-gray-400 max-w-2xl">
             Découvrez nos réalisations à travers la région du 37
           </p>
         </motion.div>
@@ -71,13 +71,13 @@ export default function Portfolio() {
           whileInView={{ y: 0, opacity: 1 }}
           viewport={{ once: true }}
           transition={{ duration: 0.6, delay: 0.2 }}
-          className="flex flex-wrap gap-3 mb-12"
+          className="flex flex-wrap gap-2 md:gap-3 mb-8 md:mb-12"
         >
           {categories.map((category) => (
             <button
               key={category}
               onClick={() => setActiveCategory(category)}
-              className={`px-6 py-3 text-sm font-semibold transition-all duration-300 ${
+              className={`px-4 md:px-6 py-2 md:py-3 text-xs md:text-sm font-semibold transition-all duration-300 ${
                 activeCategory === category
                   ? 'bg-green-600 text-white'
                   : 'bg-white/10 text-white hover:bg-white/20'
@@ -94,7 +94,7 @@ export default function Portfolio() {
           variants={containerVariants}
           initial="hidden"
           animate={isInView ? "visible" : "hidden"}
-          className="grid md:grid-cols-2 lg:grid-cols-3 gap-6"
+          className="grid sm:grid-cols-2 md:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-6"
         >
           {filteredItems.map((item) => (
             <motion.div
@@ -121,11 +121,11 @@ export default function Portfolio() {
           initial={{ y: 30, opacity: 0 }}
           whileInView={{ y: 0, opacity: 1 }}
           viewport={{ once: true }}
-          className="text-center mt-16"
+          className="text-center mt-12 md:mt-16"
         >
           <a
             href="#contact"
-            className="inline-block px-10 py-5 bg-green-600 text-white font-bold text-lg hover:bg-green-700 transition-colors duration-300"
+            className="inline-block px-8 md:px-10 py-4 md:py-5 bg-green-600 text-white font-bold text-base md:text-lg hover:bg-green-700 transition-colors duration-300"
           >
             Créons votre projet ensemble
           </a>

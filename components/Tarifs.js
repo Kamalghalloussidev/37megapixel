@@ -88,10 +88,10 @@ export default function Tarifs() {
           transition={{ duration: 0.8, ease: [0.6, 0.05, 0.01, 0.9] }}
           className="text-center mb-16"
         >
-          <h2 className="text-5xl md:text-6xl lg:text-7xl font-bold leading-[1.1] tracking-tight mb-6">
+          <h2 className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold leading-[1.1] tracking-tight mb-4 md:mb-6">
             Nos <span className="text-green-600">tarifs</span>
           </h2>
-          <p className="text-xl text-gray-600 max-w-2xl mx-auto">
+          <p className="text-lg sm:text-xl text-gray-600 max-w-2xl mx-auto">
             Des formules adaptées à tous vos événements
           </p>
         </motion.div>
@@ -101,13 +101,13 @@ export default function Tarifs() {
           variants={containerVariants}
           initial="hidden"
           animate={isInView ? "visible" : "hidden"}
-          className="grid md:grid-cols-3 gap-8"
+          className="grid sm:grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8"
         >
           {packs.map((pack) => (
             <motion.div
               key={pack.name}
               variants={itemVariants}
-              className={`relative p-8 lg:p-10 bg-white border-2 transition-all duration-300 hover:shadow-2xl ${
+              className={`relative p-6 md:p-8 lg:p-10 bg-white border-2 transition-all duration-300 hover:shadow-2xl ${
                 pack.popular
                   ? 'border-green-600 shadow-xl scale-105'
                   : 'border-gray-200 hover:border-green-600'

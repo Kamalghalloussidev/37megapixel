@@ -51,7 +51,7 @@ export default function Navbar() {
               <img 
                 src="/assets/Logo-Transparent.png" 
                 alt="37 MEGAPIXELS" 
-                className="h-24 lg:h-32 w-auto"
+                className="h-16 sm:h-20 md:h-24 lg:h-28 xl:h-32 w-auto"
               />
             </motion.a>
 

@@ -87,7 +87,7 @@ export default function Hero() {
       >
         <motion.h1 
           variants={itemVariants}
-          className="text-6xl sm:text-7xl md:text-8xl lg:text-9xl font-bold leading-[0.95] tracking-[-0.02em] mb-8"
+          className="text-5xl sm:text-6xl md:text-7xl lg:text-8xl xl:text-9xl font-bold leading-[0.95] tracking-[-0.02em] mb-6 md:mb-8"
         >
           Le studio photo
           <br />
@@ -96,25 +96,25 @@ export default function Hero() {
         
         <motion.p
           variants={itemVariants}
-          className="text-xl md:text-2xl text-gray-600 max-w-4xl mx-auto mb-6 leading-relaxed"
+          className="text-lg sm:text-xl md:text-2xl text-gray-600 max-w-4xl mx-auto mb-4 md:mb-6 leading-relaxed"
         >
           Studio photo mobile premium en Indre-et-Loire
         </motion.p>
         
         <motion.p
           variants={itemVariants}
-          className="text-base md:text-lg text-gray-500 max-w-3xl mx-auto mb-12"
+          className="text-sm sm:text-base md:text-lg text-gray-500 max-w-3xl mx-auto mb-8 md:mb-12"
         >
           Mariage • Événement pro • Portrait • Photo Booth
         </motion.p>
         
         <motion.div
           variants={itemVariants}
-          className="flex flex-col sm:flex-row gap-4 justify-center items-center"
+          className="flex flex-col sm:flex-row gap-3 md:gap-4 justify-center items-center w-full sm:w-auto px-4 sm:px-0"
         >
           <a
             href="#contact"
-            className="group px-10 py-5 bg-green-600 text-white font-bold text-lg hover:bg-green-700 transition-all duration-300 relative overflow-hidden"
+            className="group w-full sm:w-auto px-6 sm:px-8 md:px-10 py-4 md:py-5 bg-green-600 text-white font-bold text-base md:text-lg hover:bg-green-700 transition-all duration-300 relative overflow-hidden text-center"
           >
             <span className="relative z-10">Réserver maintenant</span>
             <motion.div
@@ -127,7 +127,7 @@ export default function Hero() {
           </a>
           <a
             href="#tarifs"
-            className="px-10 py-5 border-2 border-black font-bold text-lg hover:bg-black hover:text-white transition-all duration-300"
+            className="w-full sm:w-auto px-6 sm:px-8 md:px-10 py-4 md:py-5 border-2 border-black font-bold text-base md:text-lg hover:bg-black hover:text-white transition-all duration-300 text-center"
           >
             Voir les tarifs
           </a>
