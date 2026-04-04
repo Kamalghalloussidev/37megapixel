@@ -9,7 +9,23 @@ export default function IntroAnimation({ onComplete, onSkip }) {
   const [showSkipButton, setShowSkipButton] = useState(false)
   const [showText, setShowText] = useState(false)
   const [explodeText, setExplodeText] = useState(false)
+  const [circleSize, setCircleSize] = useState({ initial: 400, final: 1000 })
   const controls = useAnimation()
+
+  // Adapter la taille du cercle selon la taille d'écran
+  useEffect(() => {
+    const updateSize = () => {
+      const isMobile = window.innerWidth < 768
+      setCircleSize({
+        initial: isMobile ? 200 : 400,
+        final: isMobile ? 500 : 1000
+      })
+    }
+    
+    updateSize()
+    window.addEventListener('resize', updateSize)
+    return () => window.removeEventListener('resize', updateSize)
+  }, [])
 
   // Afficher le bouton "Passer" selon la config
   useEffect(() => {
@@ -146,11 +162,11 @@ export default function IntroAnimation({ onComplete, onSkip }) {
             scaleX: config.squashStretch.enabled ? config.squashStretch.scaleX : 1,
             // Taille finale plus grande pour correspondre au cercle du Hero
             width: isComplete 
-              ? [`${config.sizes.initial.width}px`, `${config.sizes.final.width}px`] 
-              : `${config.sizes.initial.width}px`,
+              ? [`${circleSize.initial}px`, `${circleSize.final}px`] 
+              : `${circleSize.initial}px`,
             height: isComplete 
-              ? [`${config.sizes.initial.height}px`, `${config.sizes.final.height}px`] 
-              : `${config.sizes.initial.height}px`,
+              ? [`${circleSize.initial}px`, `${circleSize.final}px`] 
+              : `${circleSize.initial}px`,
             // Flou léger pendant la transformation
             filter: config.effects.blur.enabled && isComplete
               ? ['blur(0px)', `blur(${config.effects.blur.intensity}px)`, 'blur(0px)']
@@ -190,8 +206,8 @@ export default function IntroAnimation({ onComplete, onSkip }) {
           }}
           className="rounded-full shadow-2xl flex items-center justify-center"
           style={{
-            width: `${config.sizes.initial.width}px`,
-            height: `${config.sizes.initial.height}px`,
+            width: `${circleSize.initial}px`,
+            height: `${circleSize.initial}px`,
             boxShadow: isComplete || !config.effects.glow.enabled
               ? 'none' 
               : config.effects.glow.spread
@@ -244,9 +260,9 @@ export default function IntroAnimation({ onComplete, onSkip }) {
             filter: explodeText ? 'blur(10px)' : 'blur(0px)'
           }}
           transition={{ duration: 1, ease: [0.25, 0.1, 0.25, 1] }}
-          className="absolute bottom-16 md:bottom-24 w-full pointer-events-none"
+          className="absolute bottom-12 md:bottom-24 w-full pointer-events-none px-4"
         >
-          <div className="flex justify-center items-center gap-1 text-6xl md:text-8xl lg:text-9xl font-black tracking-tighter">
+          <div className="flex justify-center items-center gap-0.5 sm:gap-1 text-3xl sm:text-5xl md:text-8xl lg:text-9xl font-black tracking-tighter">
             {['3', '7', 'M', 'E', 'G', 'A', 'P', 'I', 'X', 'E', 'L', 'S'].map((letter, index) => {
               // Générer des directions aléatoires pour l'explosion
               const randomX = (Math.random() - 0.5) * 800
