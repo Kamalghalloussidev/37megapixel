@@ -3,6 +3,7 @@
 import { motion } from 'framer-motion'
 import { useState } from 'react'
 import Link from 'next/link'
+import MapSection from '@/components/MapSection'
 
 export default function ContactPage() {
   const [formData, setFormData] = useState({
@@ -60,7 +61,7 @@ export default function ContactPage() {
       icon: '💬',
       title: 'WhatsApp',
       value: 'Message direct',
-      href: 'https://wa.me/33XXXXXXXXX',
+      href: 'https://wa.me/33642790685?text=Bonjour%20je%20souhaite%20me%20renseigner%20sur%20vos%20prestations',
       description: 'Chat en temps réel'
     },
     {
@@ -398,14 +399,9 @@ export default function ContactPage() {
               whileInView={{ x: 0, opacity: 1 }}
               viewport={{ once: true }}
               transition={{ duration: 0.8 }}
-              className="aspect-square bg-white/10 flex items-center justify-center"
+              className="aspect-square"
             >
-              {/* Placeholder carte - En production, intégrer Google Maps */}
-              <div className="text-center p-8">
-                <div className="text-6xl mb-4">🗺️</div>
-                <p className="text-gray-400">Carte interactive</p>
-                <p className="text-sm text-gray-500 mt-2">Indre-et-Loire (37)</p>
-              </div>
+              <MapSection />
             </motion.div>
           </div>
         </div>

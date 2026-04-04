@@ -3,8 +3,8 @@
 import { motion } from 'framer-motion'
 
 export default function WhatsAppButton() {
-  const phoneNumber = '33XXXXXXXXX' // Remplacer par le vrai numéro
-  const message = 'Bonjour, je souhaite obtenir un devis pour mon événement.'
+  const phoneNumber = '33642790685'
+  const message = 'Bonjour je souhaite me renseigner sur vos prestations'
 
   const handleClick = () => {
     const url = `https://wa.me/${phoneNumber}?text=${encodeURIComponent(message)}`

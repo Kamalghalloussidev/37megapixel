@@ -127,7 +127,7 @@ export default function Footer() {
                 — OU —
               </div>
               <a
-                href="https://wa.me/33XXXXXXXXX?text=Bonjour,%20je%20souhaite%20obtenir%20un%20devis%20pour%20mon%20événement."
+                href="https://wa.me/33642790685?text=Bonjour%20je%20souhaite%20me%20renseigner%20sur%20vos%20prestations"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="flex items-center justify-center gap-2 md:gap-3 w-full px-6 md:px-8 py-4 md:py-5 bg-green-500 hover:bg-green-600 text-white font-bold text-base md:text-lg transition-colors duration-300"
@@ -161,7 +161,7 @@ export default function Footer() {
                     <span>06 XX XX XX XX</span>
                   </a>
                   <a
-                    href="https://wa.me/33XXXXXXXXX"
+                    href="https://wa.me/33642790685?text=Bonjour%20je%20souhaite%20me%20renseigner%20sur%20vos%20prestations"
                     target="_blank"
                     rel="noopener noreferrer"
                     className="flex items-center gap-3 text-xl font-semibold text-green-500 hover:text-green-400 transition-colors group"
