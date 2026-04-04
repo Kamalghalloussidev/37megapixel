@@ -10,6 +10,14 @@ const inter = Inter({
 export const metadata = {
   title: '37 MEGAPIXELS - Studio Photo Mobile',
   description: 'Le studio photo qui vient à vous dans toute l\'Indre-et-Loire (37)',
+  icons: {
+    icon: [
+      { url: '/favicon.svg', type: 'image/svg+xml' },
+      { url: '/favicon.svg', sizes: 'any' }
+    ],
+    shortcut: '/favicon.svg',
+    apple: '/favicon.svg',
+  },
 }
 
 export default function RootLayout({ children }) {
