@@ -1,6 +1,5 @@
 import './globals.css'
 import { Inter } from 'next/font/google'
-import SmoothScroll from '@/components/SmoothScroll'
 
 const inter = Inter({ 
   subsets: ['latin'],
@@ -9,17 +8,15 @@ const inter = Inter({
 })
 
 export const metadata = {
-  title: '37 MEGAPIXELS - Agence Créative',
-  description: 'Challenger. Créer. Partager.',
+  title: '37 MEGAPIXELS - Studio Photo Mobile',
+  description: 'Le studio photo qui vient à vous dans toute l\'Indre-et-Loire (37)',
 }
 
 export default function RootLayout({ children }) {
   return (
     <html lang="fr">
       <body className={`${inter.variable} font-sans antialiased`}>
-        <SmoothScroll>
-          {children}
-        </SmoothScroll>
+        {children}
       </body>
     </html>
   )

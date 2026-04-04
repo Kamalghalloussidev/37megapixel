@@ -115,7 +115,7 @@ export default function Footer() {
               </div>
               <button
                 type="submit"
-                className="w-full px-6 md:px-8 py-4 md:py-5 bg-green-600 text-white font-bold text-base md:text-lg hover:bg-green-700 transition-colors duration-300">
+                className="w-full px-6 md:px-8 py-4 md:py-5 bg-green-600 text-white font-bold text-base md:text-lg hover:bg-green-700 transition-colors duration-300"
               >
                 Obtenir mon devis gratuit
               </button>
