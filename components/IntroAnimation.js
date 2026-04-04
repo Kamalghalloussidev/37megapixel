@@ -7,12 +7,20 @@ import config from '@/config/introAnimationConfig'
 export default function IntroAnimation({ onComplete, onSkip }) {
   const [isComplete, setIsComplete] = useState(false)
   const [showSkipButton, setShowSkipButton] = useState(false)
+  const [showText, setShowText] = useState(false)
+  const [explodeText, setExplodeText] = useState(false)
   const controls = useAnimation()
 
   // Afficher le bouton "Passer" selon la config
   useEffect(() => {
     if (!config.ux.allowSkip) return
     const timer = setTimeout(() => setShowSkipButton(true), config.duration.skipButtonDelay)
+    return () => clearTimeout(timer)
+  }, [])
+
+  // Afficher le texte après un court délai
+  useEffect(() => {
+    const timer = setTimeout(() => setShowText(true), 800)
     return () => clearTimeout(timer)
   }, [])
 
@@ -50,8 +58,14 @@ export default function IntroAnimation({ onComplete, onSkip }) {
         }
       })
 
-      // Petit délai avant la transformation finale
-      await new Promise(resolve => setTimeout(resolve, 300))
+      // Attendre que la boule arrive au centre
+      await new Promise(resolve => setTimeout(resolve, 200))
+      
+      // Déclencher l'explosion du texte
+      setExplodeText(true)
+      
+      // Attendre la fin de l'explosion
+      await new Promise(resolve => setTimeout(resolve, 800))
       
       // Marquer comme terminé
       setIsComplete(true)
@@ -66,10 +80,13 @@ export default function IntroAnimation({ onComplete, onSkip }) {
   }, [controls, onComplete])
 
   const handleSkip = () => {
-    setIsComplete(true)
-    controls.stop()
-    if (onSkip) onSkip()
-    else if (onComplete) onComplete()
+    setExplodeText(true)
+    setTimeout(() => {
+      setIsComplete(true)
+      controls.stop()
+      if (onSkip) onSkip()
+      else if (onComplete) onComplete()
+    }, 500)
   }
 
   return (
@@ -201,6 +218,52 @@ export default function IntroAnimation({ onComplete, onSkip }) {
           )}
         </motion.div>
       </motion.div>
+
+      {/* Texte "37MEGAPIXELS" en bas de l'écran */}
+      {showText && (
+        <motion.div
+          initial={{ opacity: 0, y: 30, filter: 'blur(10px)' }}
+          animate={{ 
+            opacity: explodeText ? 0 : 1, 
+            y: explodeText ? 30 : 0,
+            filter: explodeText ? 'blur(10px)' : 'blur(0px)'
+          }}
+          transition={{ duration: 1, ease: [0.25, 0.1, 0.25, 1] }}
+          className="absolute bottom-16 md:bottom-24 w-full pointer-events-none"
+        >
+          <div className="flex justify-center items-center gap-1 text-6xl md:text-8xl lg:text-9xl font-black tracking-tighter">
+            {['3', '7', 'M', 'E', 'G', 'A', 'P', 'I', 'X', 'E', 'L', 'S'].map((letter, index) => {
+              // Générer des directions aléatoires pour l'explosion
+              const randomX = (Math.random() - 0.5) * 800
+              const randomY = (Math.random() - 0.5) * 800
+              const randomRotate = (Math.random() - 0.5) * 720
+              
+              return (
+                <motion.span
+                  key={index}
+                  animate={explodeText ? {
+                    x: randomX,
+                    y: randomY,
+                    rotate: randomRotate,
+                    opacity: 0,
+                    scale: [1, 1.2, 0.5],
+                    filter: ['blur(0px)', 'blur(2px)', 'blur(10px)']
+                  } : {}}
+                  transition={{
+                    duration: 1,
+                    delay: index * 0.03,
+                    ease: [0.6, 0.01, 0.05, 0.95]
+                  }}
+                  className={letter === 'S' ? 'text-green-500' : 'text-white'}
+                  style={{ display: 'inline-block' }}
+                >
+                  {letter}
+                </motion.span>
+              )
+            })}
+          </div>
+        </motion.div>
+      )}
     </motion.div>
   )
 }
