@@ -19,7 +19,7 @@ export const introAnimationConfig = {
   // 🎨 Couleurs
   colors: {
     initial: '#10B981',                      // Vert vif (couleur de départ)
-    final: 'rgba(0, 0, 0, 0.03)',           // Gris transparent (couleur finale)
+    final: 'rgba(128, 128, 128, 0.25)',     // Gris clair semi-transparent (couleur finale)
     backgroundStart: '#000000',              // Noir (fond initial)
     backgroundEnd: 'rgba(250, 250, 250, 0)' // Transparent (fond final)
   },
