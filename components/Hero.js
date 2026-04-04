@@ -64,6 +64,7 @@ export default function Hero() {
 
   return (
     <section 
+      id="hero"
       ref={ref}
       className="relative min-h-screen flex items-center justify-center overflow-hidden bg-[#FAFAFA]"
     >
@@ -86,41 +87,49 @@ export default function Hero() {
       >
         <motion.h1 
           variants={itemVariants}
-          className="text-6xl sm:text-7xl md:text-8xl lg:text-9xl font-bold leading-[0.9] tracking-[-0.02em] mb-8"
+          className="text-6xl sm:text-7xl md:text-8xl lg:text-9xl font-bold leading-[0.95] tracking-[-0.02em] mb-8"
         >
-          Challenger.
+          Le studio photo
+          <br />
+          <span className="text-green-600">qui vient à vous</span>
         </motion.h1>
         
-        <motion.h1 
-          variants={itemVariants}
-          className="text-6xl sm:text-7xl md:text-8xl lg:text-9xl font-bold leading-[0.9] tracking-[-0.02em] mb-8"
-        >
-          Créer.
-        </motion.h1>
-        
-        <motion.h1 
-          variants={itemVariants}
-          className="text-6xl sm:text-7xl md:text-8xl lg:text-9xl font-bold leading-[0.9] tracking-[-0.02em] mb-16"
-        >
-          Partager.
-        </motion.h1>
-
         <motion.p
           variants={itemVariants}
-          className="text-lg md:text-xl lg:text-2xl text-gray-600 max-w-3xl mx-auto font-medium"
+          className="text-xl md:text-2xl text-gray-600 max-w-4xl mx-auto mb-6 leading-relaxed"
         >
-          Agence créative spécialisée dans l'identité visuelle et l'expérience digitale
+          Studio photo mobile premium en Indre-et-Loire
         </motion.p>
-
+        
+        <motion.p
+          variants={itemVariants}
+          className="text-base md:text-lg text-gray-500 max-w-3xl mx-auto mb-12"
+        >
+          Mariage • Événement pro • Portrait • Photo Booth
+        </motion.p>
+        
         <motion.div
           variants={itemVariants}
-          className="mt-12"
+          className="flex flex-col sm:flex-row gap-4 justify-center items-center"
         >
           <a
             href="#contact"
-            className="inline-block bg-black text-white px-8 lg:px-12 py-4 lg:py-5 text-base lg:text-lg font-semibold hover:bg-gray-800 transition-colors duration-300"
+            className="group px-10 py-5 bg-green-600 text-white font-bold text-lg hover:bg-green-700 transition-all duration-300 relative overflow-hidden"
           >
-            Commencer un projet
+            <span className="relative z-10">Réserver maintenant</span>
+            <motion.div
+              className="absolute inset-0 bg-black"
+              initial={{ x: '-100%' }}
+              whileHover={{ x: 0 }}
+              transition={{ duration: 0.3 }}
+            />
+            <span className="relative z-10 group-hover:text-white transition-colors">Réserver maintenant</span>
+          </a>
+          <a
+            href="#tarifs"
+            className="px-10 py-5 border-2 border-black font-bold text-lg hover:bg-black hover:text-white transition-all duration-300"
+          >
+            Voir les tarifs
           </a>
         </motion.div>
       </motion.div>

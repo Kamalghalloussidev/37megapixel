@@ -6,27 +6,31 @@ import { useRef } from 'react'
 const services = [
   {
     number: '01',
-    title: 'Identité Visuelle',
-    description: 'Création de logos, chartes graphiques et systèmes de design complets pour des marques qui se démarquent.',
-    tags: ['Logo', 'Branding', 'Charte graphique']
+    icon: '🎉',
+    title: 'Événements privés',
+    description: 'Mariages, anniversaires, EVJF/EVG, baptêmes… Capturez les sourires, les émotions et les moments spontanés de vos événements les plus précieux.',
+    tags: ['Mariage', 'Anniversaire', 'Baptême', 'Soirée']
   },
   {
     number: '02',
-    title: 'Design Digital',
-    description: 'Conception d\'interfaces utilisateur élégantes et intuitives pour sites web et applications mobiles.',
-    tags: ['UI/UX', 'Web Design', 'Mobile']
+    icon: '🏢',
+    title: 'Entreprises & événements pro',
+    description: 'Séminaires, soirées d\'entreprise, portraits corporate, team building… Valorisez votre image avec des photos professionnelles de qualité.',
+    tags: ['Séminaire', 'Portrait corporate', 'Team building']
   },
   {
     number: '03',
-    title: 'Développement',
-    description: 'Transformation de vos designs en sites web performants avec les dernières technologies.',
-    tags: ['React', 'Next.js', 'Animation']
+    icon: '👨‍👩‍👧',
+    title: 'Séances personnalisées',
+    description: 'Portraits, photos de famille, grossesse, couple… Un studio chez vous pour des souvenirs authentiques et émouvants.',
+    tags: ['Portrait', 'Famille', 'Grossesse', 'Couple']
   },
   {
     number: '04',
-    title: 'Stratégie Créative',
-    description: 'Conseil et accompagnement stratégique pour définir votre positionnement et votre image de marque.',
-    tags: ['Consulting', 'Stratégie', 'Direction artistique']
+    icon: '🎭',
+    title: 'Animation Photo Booth',
+    description: 'Ajoutez une touche fun à vos événements avec notre espace photo animé et ses accessoires pour des moments inoubliables.',
+    tags: ['Photo Booth', 'Animation', 'Accessoires']
   }
 ]
 
@@ -67,7 +71,7 @@ export default function Services() {
           className="mb-16 lg:mb-24"
         >
           <h2 className="text-5xl md:text-6xl lg:text-7xl font-bold leading-[1.1] tracking-tight">
-            Nos services
+            Nos prestations
           </h2>
         </motion.div>
 
@@ -85,11 +89,16 @@ export default function Services() {
               className="border-t border-gray-200 py-10 lg:py-12 group hover:bg-white transition-colors duration-500 px-0 lg:px-8 -mx-0 lg:-mx-8"
             >
               <div className="grid lg:grid-cols-12 gap-6 lg:gap-12 items-start">
-                {/* Numéro */}
+                {/* Numéro + Icône */}
                 <div className="lg:col-span-2">
-                  <span className="text-4xl lg:text-5xl font-bold text-gray-300 group-hover:text-black transition-colors duration-500">
-                    {service.number}
-                  </span>
+                  <div className="flex flex-col items-start gap-2">
+                    <span className="text-4xl">
+                      {service.icon}
+                    </span>
+                    <span className="text-3xl font-bold text-gray-300 group-hover:text-green-500 transition-colors duration-500">
+                      {service.number}
+                    </span>
+                  </div>
                 </div>
 
                 {/* Titre */}

@@ -43,40 +43,46 @@ export default function About() {
           {/* Titre */}
           <motion.div variants={itemVariants}>
             <h2 className="text-5xl md:text-6xl lg:text-7xl font-bold leading-[1.1] tracking-tight mb-8">
-              L'art de créer
+              Une expérience
               <br />
-              des expériences
+              photo unique,
               <br />
-              mémorables
+              chez vous
             </h2>
           </motion.div>
 
           {/* Description */}
           <motion.div variants={itemVariants} className="space-y-6">
             <p className="text-lg md:text-xl text-gray-600 leading-relaxed">
-              Nous sommes une agence créative passionnée par le design et l'innovation. 
-              Notre mission est de transformer vos idées en expériences visuelles qui marquent les esprits.
+              Notre studio photo mobile est conçu pour offrir une expérience professionnelle 
+              sans contrainte de déplacement. Nous apportons tout le matériel nécessaire : 
+              éclairages, fonds, accessoires…
             </p>
             <p className="text-lg md:text-xl text-gray-600 leading-relaxed">
-              Avec une approche centrée sur l'utilisateur et un œil affûté pour les détails, 
-              nous créons des identités de marque distinctives et des expériences digitales exceptionnelles.
+              Pour recréer un véritable studio, où que vous soyez dans le département de 
+              l'Indre-et-Loire (37). Mariages, anniversaires, événements d'entreprise ou 
+              séances personnalisées : chaque instant mérite d'être capturé avec qualité et créativité.
             </p>
             
             <motion.div
               variants={itemVariants}
-              className="pt-8 grid grid-cols-3 gap-8"
+              className="pt-8 space-y-4"
             >
-              <div>
-                <div className="text-4xl lg:text-5xl font-bold mb-2">150+</div>
-                <div className="text-sm text-gray-600 font-medium">Projets</div>
+              <div className="flex items-start gap-3">
+                <span className="text-green-500 text-2xl">✔</span>
+                <span className="text-lg">Qualité professionnelle</span>
               </div>
-              <div>
-                <div className="text-4xl lg:text-5xl font-bold mb-2">50+</div>
-                <div className="text-sm text-gray-600 font-medium">Clients</div>
+              <div className="flex items-start gap-3">
+                <span className="text-green-500 text-2xl">✔</span>
+                <span className="text-lg">Installation rapide et discrète</span>
               </div>
-              <div>
-                <div className="text-4xl lg:text-5xl font-bold mb-2">8</div>
-                <div className="text-sm text-gray-600 font-medium">Années</div>
+              <div className="flex items-start gap-3">
+                <span className="text-green-500 text-2xl">✔</span>
+                <span className="text-lg">Ambiance conviviale</span>
+              </div>
+              <div className="flex items-start gap-3">
+                <span className="text-green-500 text-2xl">✔</span>
+                <span className="text-lg">Photos livrées rapidement en galerie privée</span>
               </div>
             </motion.div>
           </motion.div>

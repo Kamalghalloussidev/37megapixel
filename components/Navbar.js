@@ -2,9 +2,11 @@
 
 import { motion, useScroll, useTransform } from 'framer-motion'
 import { useState, useEffect } from 'react'
+import FullscreenMenu from './FullscreenMenu'
 
 export default function Navbar() {
   const [isScrolled, setIsScrolled] = useState(false)
+  const [menuOpen, setMenuOpen] = useState(false)
   const { scrollY } = useScroll()
   const backgroundColor = useTransform(
     scrollY,
@@ -20,51 +22,81 @@ export default function Navbar() {
     return () => window.removeEventListener('scroll', handleScroll)
   }, [])
 
-  const menuItems = ['À propos', 'Services', 'Contact']
+  const menuItems = [
+    { label: 'Prestations', href: '#services' },
+    { label: 'Portfolio', href: '#portfolio' },
+    { label: 'À propos', href: '#propos' },
+    { label: 'Tarifs', href: '#tarifs' },
+    { label: 'Contact', href: '#contact' }
+  ]
 
   return (
-    <motion.nav
-      style={{ backgroundColor }}
-      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
-        isScrolled ? 'backdrop-blur-lg shadow-sm' : ''
-      }`}
-    >
-      <div className="max-w-7xl mx-auto px-6 lg:px-12">
-        <div className="flex items-center justify-between h-20 lg:h-24">
-          {/* Logo */}
-          <motion.div
-            initial={{ opacity: 0, x: -20 }}
-            animate={{ opacity: 1, x: 0 }}
-            transition={{ duration: 0.6, delay: 0.2 }}
-            className="text-xl lg:text-2xl font-bold tracking-tight"
-          >
-            37MP
-          </motion.div>
+    <>
+      <motion.nav
+        style={{ backgroundColor }}
+        className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
+          isScrolled ? 'backdrop-blur-lg shadow-sm' : ''
+        }`}
+      >
+        <div className="max-w-7xl mx-auto px-6 lg:px-12">
+          <div className="flex items-center justify-between h-20 lg:h-24">
+            {/* Logo */}
+            <motion.a
+              href="#hero"
+              initial={{ opacity: 0, x: -20 }}
+              animate={{ opacity: 1, x: 0 }}
+              transition={{ duration: 0.6, delay: 0.2 }}
+              className="flex items-center"
+            >
+              <img 
+                src="/assets/Logo-Transparent.png" 
+                alt="37 MEGAPIXELS" 
+                className="h-24 lg:h-32 w-auto"
+              />
+            </motion.a>
 
-          {/* Menu Desktop */}
-          <motion.div
-            initial={{ opacity: 0, x: 20 }}
-            animate={{ opacity: 1, x: 0 }}
-            transition={{ duration: 0.6, delay: 0.4 }}
-            className="hidden md:flex items-center space-x-8 lg:space-x-12"
-          >
-            {menuItems.map((item, index) => (
+            {/* Menu Desktop */}
+            <motion.div
+              initial={{ opacity: 0, x: 20 }}
+              animate={{ opacity: 1, x: 0 }}
+              transition={{ duration: 0.6, delay: 0.4 }}
+              className="hidden lg:flex items-center space-x-8 xl:space-x-12"
+            >
+              {menuItems.map((item) => (
+                <a
+                  key={item.href}
+                  href={item.href}
+                  className="text-sm xl:text-base font-medium hover:text-green-600 transition-colors duration-300"
+                >
+                  {item.label}
+                </a>
+              ))}
               <a
-                key={item}
-                href={`#${item.toLowerCase().replace('à ', '')}`}
-                className="text-sm lg:text-base font-medium hover:opacity-60 transition-opacity duration-300"
+                href="#contact"
+                className="px-6 py-3 bg-green-600 text-white font-semibold hover:bg-green-700 transition-colors duration-300"
               >
-                {item}
+                Réserver
               </a>
-            ))}
-          </motion.div>
+            </motion.div>
 
-          {/* Menu Mobile */}
-          <div className="md:hidden">
-            <button className="text-sm font-medium">Menu</button>
+            {/* Menu Burger */}
+            <motion.button
+              initial={{ opacity: 0, x: 20 }}
+              animate={{ opacity: 1, x: 0 }}
+              transition={{ duration: 0.6, delay: 0.4 }}
+              onClick={() => setMenuOpen(true)}
+              className="lg:hidden flex flex-col items-center justify-center w-12 h-12 space-y-1.5 group"
+            >
+              <span className="block w-7 h-0.5 bg-black group-hover:bg-green-600 transition-colors"></span>
+              <span className="block w-7 h-0.5 bg-black group-hover:bg-green-600 transition-colors"></span>
+              <span className="block w-7 h-0.5 bg-black group-hover:bg-green-600 transition-colors"></span>
+            </motion.button>
           </div>
         </div>
-      </div>
-    </motion.nav>
+      </motion.nav>
+
+      {/* Fullscreen Menu */}
+      <FullscreenMenu isOpen={menuOpen} onClose={() => setMenuOpen(false)} />
+    </>
   )
 }
