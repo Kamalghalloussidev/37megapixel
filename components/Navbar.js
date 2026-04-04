@@ -49,7 +49,7 @@ export default function Navbar() {
               className="flex items-center"
             >
               <img 
-                src="/assets/Logo-Transparent.png" 
+                src="/assets/logo-transparent.png" 
                 alt="37 MEGAPIXELS" 
                 className="h-16 sm:h-20 md:h-24 lg:h-28 xl:h-32 w-auto"
               />

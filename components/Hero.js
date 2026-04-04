@@ -116,7 +116,6 @@ export default function Hero() {
             href="#contact"
             className="group w-full sm:w-auto px-6 sm:px-8 md:px-10 py-4 md:py-5 bg-green-600 text-white font-bold text-base md:text-lg hover:bg-green-700 transition-all duration-300 relative overflow-hidden text-center"
           >
-            <span className="relative z-10">Réserver maintenant</span>
             <motion.div
               className="absolute inset-0 bg-black"
               initial={{ x: '-100%' }}
