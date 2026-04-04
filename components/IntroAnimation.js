@@ -188,7 +188,7 @@ export default function IntroAnimation({ onComplete, onSkip }) {
               delay: isComplete ? 0 : 0
             }
           }}
-          className="rounded-full shadow-2xl"
+          className="rounded-full shadow-2xl flex items-center justify-center"
           style={{
             width: `${config.sizes.initial.width}px`,
             height: `${config.sizes.initial.height}px`,
@@ -216,6 +216,21 @@ export default function IntroAnimation({ onComplete, onSkip }) {
               }}
             />
           )}
+          
+          {/* Logo au centre */}
+          <motion.img
+            src="/assets/logo-transparent.png"
+            alt="37MEGAPIXELS"
+            className="relative z-10 w-[55%] h-auto object-contain"
+            animate={{
+              scale: isComplete ? [1, 1.2, 0] : 1,
+              opacity: isComplete ? [1, 0.8, 0] : 1
+            }}
+            transition={{
+              duration: 0.8,
+              ease: 'easeInOut'
+            }}
+          />
         </motion.div>
       </motion.div>
 

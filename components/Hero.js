@@ -77,8 +77,19 @@ export default function Hero() {
           y: circleY
         }}
       >
-        {/* Effet pulse vert permanent - ondulation qui s'étend */}
-        <span className="absolute inset-0 rounded-full bg-green-500 opacity-75 animate-ping"></span>
+        {/* Effet pulse vert permanent - ondulation ralentie */}
+        <motion.span 
+          className="absolute inset-0 rounded-full bg-green-500 opacity-75"
+          animate={{
+            scale: [1, 1.5, 1.5],
+            opacity: [0.75, 0, 0]
+          }}
+          transition={{
+            duration: 2.5,
+            repeat: Infinity,
+            ease: "easeOut"
+          }}
+        />
       </motion.div>
 
       {/* Contenu principal */}
