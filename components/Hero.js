@@ -1,7 +1,7 @@
 'use client'
 
 import { motion, useScroll, useTransform, useMotionValue, useSpring } from 'framer-motion'
-import { useRef, useEffect } from 'react'
+import { useRef, useEffect, useState } from 'react'
 
 export default function Hero() {
   const ref = useRef(null)
@@ -16,27 +16,45 @@ export default function Hero() {
   // Suivi de la souris
   const mouseX = useMotionValue(0)
   const mouseY = useMotionValue(0)
+  const [isMouseMoving, setIsMouseMoving] = useState(false)
   
-  const springConfig = { damping: 25, stiffness: 150 }
+  // Suivi plus précis avec un spring plus rapide
+  const springConfig = { damping: 20, stiffness: 200 }
   const circleX = useSpring(mouseX, springConfig)
   const circleY = useSpring(mouseY, springConfig)
 
   useEffect(() => {
+    let timeoutId = null
+
     const handleMouseMove = (e) => {
       const { clientX, clientY } = e
       const centerX = window.innerWidth / 2
       const centerY = window.innerHeight / 2
       
-      // Calculer le déplacement relatif (max ±200px)
-      const moveX = (clientX - centerX) * 0.15
-      const moveY = (clientY - centerY) * 0.15
+      // Suivi plus précis avec facteur augmenté
+      const moveX = (clientX - centerX) * 0.25
+      const moveY = (clientY - centerY) * 0.25
       
       mouseX.set(moveX)
       mouseY.set(moveY)
+      
+      // Détecter le mouvement
+      setIsMouseMoving(true)
+      
+      // Réinitialiser le timeout
+      if (timeoutId) clearTimeout(timeoutId)
+      
+      // Après 1.5 secondes sans mouvement, considérer que la souris est arrêtée
+      timeoutId = setTimeout(() => {
+        setIsMouseMoving(false)
+      }, 1500)
     }
 
     window.addEventListener('mousemove', handleMouseMove)
-    return () => window.removeEventListener('mousemove', handleMouseMove)
+    return () => {
+      window.removeEventListener('mousemove', handleMouseMove)
+      if (timeoutId) clearTimeout(timeoutId)
+    }
   }, [mouseX, mouseY])
 
   const containerVariants = {
@@ -70,12 +88,37 @@ export default function Hero() {
     >
       {/* Cercle animé en arrière-plan qui suit la souris */}
       <motion.div
-        className="absolute w-[300px] h-[300px] md:w-[500px] md:h-[500px] lg:w-[700px] lg:h-[700px] rounded-full bg-black opacity-[0.03] pointer-events-none"
+        className="absolute w-[300px] h-[300px] md:w-[500px] md:h-[500px] lg:w-[700px] lg:h-[700px] rounded-full pointer-events-none transition-all duration-700"
         style={{ 
           x: circleX,
-          y: circleY
+          y: circleY,
+          backgroundColor: isMouseMoving ? 'rgba(0, 0, 0, 0.03)' : 'rgba(34, 197, 94, 0.08)'
         }}
-      />
+        animate={{
+          scale: isMouseMoving ? 1 : [1, 1.2, 1]
+        }}
+        transition={{
+          scale: {
+            duration: 2,
+            repeat: isMouseMoving ? 0 : Infinity,
+            ease: "easeInOut"
+          }
+        }}
+      >
+        {/* Effet pulse vert quand la souris est arrêtée */}
+        {!isMouseMoving && (
+          <motion.span 
+            className="absolute inset-0 rounded-full bg-green-500 opacity-20"
+            initial={{ scale: 1, opacity: 0.2 }}
+            animate={{ scale: 1.3, opacity: 0 }}
+            transition={{
+              duration: 2,
+              repeat: Infinity,
+              ease: "easeOut"
+            }}
+          />
+        )}
+      </motion.div>
 
       {/* Contenu principal */}
       <motion.div
