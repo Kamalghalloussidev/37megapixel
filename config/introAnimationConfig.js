@@ -45,25 +45,20 @@ export const introAnimationConfig = {
   // 📏 Dimensions
   sizes: {
     initial: {
-      width: 200,   // Largeur initiale (px) - beaucoup plus grande
-      height: 200   // Hauteur initiale (px)
+      width: 400,   // Largeur initiale (px) - doublée pour être bien visible
+      height: 400   // Hauteur initiale (px)
     },
     final: {
-      width: 500,  // Largeur finale - doit correspondre au cercle du Hero (px)
-      height: 500  // Hauteur finale (px)
+      width: 1000,  // Largeur finale - très grande pour impact visuel
+      height: 1000  // Hauteur finale (px)
     }
   },
   
-  // 🎾 Physique des rebonds
-  // Valeurs en pourcentage de la hauteur de l'écran
-  bouncePhysics: {
-    startY: -200,              // Position de départ (hors écran en haut)
-    firstImpact: 0.75,         // Descend en bas (75%)
-    firstReturn: 0.50,         // Remonte directement au centre (50%)
-    secondImpact: 0.50,        // Reste au centre
-    secondReturn: 0.50,        // Reste au centre
-    thirdImpact: 0.50,         // Reste au centre
-    finalPosition: 0.50        // Position finale au centre (50%)
+  // 🎾 Physique de l'animation (contrôle précis en pixels via le code)
+  // Les positions sont calculées dynamiquement en fonction de l'écran du client
+  // bottomOffset: distance en dessous du centre pour la position basse (0.35 = 35% de l'écran)
+  physics: {
+    bottomOffset: 0.35,  // Distance en dessous du centre (ajustable)
   },
   
   // 🎭 Easing (courbes de Bézier)

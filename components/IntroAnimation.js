@@ -18,18 +18,23 @@ export default function IntroAnimation({ onComplete, onSkip }) {
 
   useEffect(() => {
     const runAnimation = async () => {
-      const { bouncePhysics, duration, easings } = config
+      const { duration, easings, physics } = config
+      
+      // Calculer les vraies positions en pixels basées sur l'écran du client
+      const screenHeight = window.innerHeight
+      const screenCenter = 0 // La div parente centre déjà la boule (0 = centre parfait)
+      const bottomPosition = screenHeight * physics.bottomOffset // Position basse
       
       // Séquence d'animation complète
       await controls.start({
         y: [
-          bouncePhysics.startY,
-          window.innerHeight * bouncePhysics.firstImpact,
-          window.innerHeight * bouncePhysics.firstReturn,
-          window.innerHeight * bouncePhysics.secondImpact,
-          window.innerHeight * bouncePhysics.secondReturn,
-          window.innerHeight * bouncePhysics.thirdImpact,
-          window.innerHeight * bouncePhysics.finalPosition
+          -screenHeight,      // Position de départ (hors écran en haut)
+          bottomPosition,     // Descend vers le bas
+          screenCenter,       // Remonte AU CENTRE EXACT (0 = centre de l'écran)
+          screenCenter,       // Reste au centre
+          screenCenter,       // Reste au centre
+          screenCenter,       // Reste au centre
+          screenCenter        // Position finale au centre
         ],
         transition: {
           duration: duration.bounce,
