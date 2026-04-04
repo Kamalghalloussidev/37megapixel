@@ -9,7 +9,7 @@ export const introAnimationConfig = {
   
   // ⏱️ Timings
   duration: {
-    bounce: 3.8,           // Durée totale des rebonds (secondes) - ralentie pour plus d'élégance
+    bounce: 2.5,           // Durée totale (descente + remontée rapide)
     colorTransition: 1.0,   // Durée du changement de couleur
     backgroundFade: 1.2,    // Durée de la transition du fond
     contentFadeIn: 0.8,     // Durée d'apparition du contenu
@@ -58,27 +58,27 @@ export const introAnimationConfig = {
   // Valeurs en pourcentage de la hauteur de l'écran
   bouncePhysics: {
     startY: -200,              // Position de départ (hors écran en haut)
-    firstImpact: 0.50,         // Premier impact EXACTEMENT AU CENTRE (50%)
-    firstReturn: 0.25,         // Première remontée vers le haut (25%)
-    secondImpact: 0.50,        // Deuxième rebond (CENTRE - 50%)
-    secondReturn: 0.40,        // Deuxième remontée (40%)
-    thirdImpact: 0.50,         // Troisième rebond (CENTRE - 50%)
-    finalPosition: 0.50        // Position finale exactement au centre (50%)
+    firstImpact: 0.75,         // Descend en bas (75%)
+    firstReturn: 0.50,         // Remonte directement au centre (50%)
+    secondImpact: 0.50,        // Reste au centre
+    secondReturn: 0.50,        // Reste au centre
+    thirdImpact: 0.50,         // Reste au centre
+    finalPosition: 0.50        // Position finale au centre (50%)
   },
   
   // 🎭 Easing (courbes de Bézier)
   easings: {
-    bounceDrop: [0.25, 1.0, 0.5, 1],     // Chute plus douce et contrôlée
-    elasticRise: [0.33, 0, 0.66, 1],      // Remontée plus fluide
-    softBounce: [0.25, 0.8, 0.5, 1],     // Rebond très doux
+    bounceDrop: [0.25, 0.1, 0.25, 1],    // Descente fluide
+    elasticRise: [0.16, 1, 0.3, 1],       // Remontée TRÈS rapide (ease-out expo)
+    softBounce: [0.25, 0.8, 0.5, 1],     // Non utilisé
     smoothFinish: [0.25, 0.1, 0.25, 1]   // Arrivée douce
   },
   
   // 🔄 Squash & Stretch
   squashStretch: {
     enabled: true,
-    scaleY: [1, 1, 0.85, 1.1, 0.9, 1.05, 0.95, 1],  // Compression verticale
-    scaleX: [1, 1, 1.15, 0.9, 1.1, 0.95, 1.05, 1]   // Étirement horizontal
+    scaleY: [1, 1, 0.90, 1.05, 1, 1, 1, 1],  // Compression au contact puis étirement à la remontée
+    scaleX: [1, 1, 1.10, 0.95, 1, 1, 1, 1]   // Étirement au contact puis compression à la remontée
   },
   
   // 🎯 Options UX

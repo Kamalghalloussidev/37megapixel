@@ -33,7 +33,7 @@ export default function IntroAnimation({ onComplete, onSkip }) {
         ],
         transition: {
           duration: duration.bounce,
-          times: [0, 0.35, 0.50, 0.60, 0.70, 0.80, 1],
+          times: [0, 0.45, 0.65, 0.75, 0.85, 0.90, 1],
           ease: [
             easings.bounceDrop,
             easings.elasticRise,
@@ -137,17 +137,17 @@ export default function IntroAnimation({ onComplete, onSkip }) {
           transition={{
             backgroundColor: {
               duration: config.duration.colorTransition,
-              delay: config.duration.bounce - 0.3,
+              delay: config.duration.bounce - 0.5,
               ease: 'easeInOut'
             },
             scaleY: {
               duration: config.duration.bounce,
-              times: [0, 0.33, 0.35, 0.50, 0.60, 0.70, 0.80, 1],
+              times: [0, 0.43, 0.45, 0.65, 0.75, 0.85, 0.90, 1],
               ease: 'easeOut'
             },
             scaleX: {
               duration: config.duration.bounce,
-              times: [0, 0.33, 0.35, 0.50, 0.60, 0.70, 0.80, 1],
+              times: [0, 0.43, 0.45, 0.65, 0.75, 0.85, 0.90, 1],
               ease: 'easeOut'
             },
             width: {
