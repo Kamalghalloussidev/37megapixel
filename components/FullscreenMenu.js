@@ -2,6 +2,7 @@
 
 import { motion, AnimatePresence } from 'framer-motion'
 import { useEffect } from 'react'
+import Link from 'next/link'
 
 export default function FullscreenMenu({ isOpen, onClose }) {
   useEffect(() => {
@@ -16,12 +17,13 @@ export default function FullscreenMenu({ isOpen, onClose }) {
   }, [isOpen])
 
   const menuItems = [
-    { label: 'Accueil', href: '#hero' },
-    { label: 'Prestations', href: '#services' },
-    { label: 'Portfolio', href: '#portfolio' },
-    { label: 'À propos', href: '#propos' },
-    { label: 'Tarifs', href: '#tarifs' },
-    { label: 'Contact', href: '#contact' }
+    { label: 'Accueil', href: '/', isAnchor: false },
+    { label: 'Prestations', href: '/#services', isAnchor: true },
+    { label: 'Portfolio', href: '/#portfolio', isAnchor: true },
+    { label: 'Réalisations', href: '/realisations', isAnchor: false },
+    { label: 'Studio', href: '/studio', isAnchor: false },
+    { label: 'Tarifs', href: '/#tarifs', isAnchor: true },
+    { label: 'Contact', href: '/contact', isAnchor: false }
   ]
 
   const overlayVariants = {
@@ -73,11 +75,16 @@ export default function FullscreenMenu({ isOpen, onClose }) {
     }
   }
 
-  const handleClick = (href) => {
+  const handleClick = (href, isAnchor) => {
     onClose()
-    setTimeout(() => {
-      document.querySelector(href)?.scrollIntoView({ behavior: 'smooth' })
-    }, 600)
+    if (isAnchor && href.includes('#')) {
+      // Pour les ancres, scroll vers la section
+      setTimeout(() => {
+        const target = href.split('#')[1]
+        document.getElementById(target)?.scrollIntoView({ behavior: 'smooth' })
+      }, 600)
+    }
+    // Pour les vrais liens (pages), Next.js Link s'en charge
   }
 
   return (
@@ -129,29 +136,59 @@ export default function FullscreenMenu({ isOpen, onClose }) {
               {/* Menu Items */}
               <nav className="flex-1 flex flex-col justify-center px-12 space-y-2">
                 {menuItems.map((item, i) => (
-                  <motion.button
-                    key={item.href}
-                    custom={i}
-                    variants={itemVariants}
-                    initial="hidden"
-                    animate="visible"
-                    exit="exit"
-                    onClick={() => handleClick(item.href)}
-                    className="group text-left py-4 border-b border-gray-100 hover:border-green-600 transition-colors"
-                  >
-                    <div className="flex items-center justify-between">
-                      <span className="text-4xl md:text-5xl font-bold text-gray-900 group-hover:text-green-600 transition-colors">
-                        {item.label}
-                      </span>
-                      <motion.span
-                        initial={{ x: -10, opacity: 0 }}
-                        whileHover={{ x: 0, opacity: 1 }}
-                        className="text-2xl text-green-600"
+                  item.isAnchor ? (
+                    <motion.button
+                      key={item.href}
+                      custom={i}
+                      variants={itemVariants}
+                      initial="hidden"
+                      animate="visible"
+                      exit="exit"
+                      onClick={() => handleClick(item.href, true)}
+                      className="group text-left py-4 border-b border-gray-100 hover:border-green-600 transition-colors"
+                    >
+                      <div className="flex items-center justify-between">
+                        <span className="text-4xl md:text-5xl font-bold text-gray-900 group-hover:text-green-600 transition-colors">
+                          {item.label}
+                        </span>
+                        <motion.span
+                          initial={{ x: -10, opacity: 0 }}
+                          whileHover={{ x: 0, opacity: 1 }}
+                          className="text-2xl text-green-600"
+                        >
+                          →
+                        </motion.span>
+                      </div>
+                    </motion.button>
+                  ) : (
+                    <motion.div
+                      key={item.href}
+                      custom={i}
+                      variants={itemVariants}
+                      initial="hidden"
+                      animate="visible"
+                      exit="exit"
+                      onClick={() => handleClick(item.href, false)}
+                    >
+                      <Link 
+                        href={item.href}
+                        className="group block py-4 border-b border-gray-100 hover:border-green-600 transition-colors"
                       >
-                        →
-                      </motion.span>
-                    </div>
-                  </motion.button>
+                        <div className="flex items-center justify-between">
+                          <span className="text-4xl md:text-5xl font-bold text-gray-900 group-hover:text-green-600 transition-colors">
+                            {item.label}
+                          </span>
+                          <motion.span
+                            initial={{ x: -10, opacity: 0 }}
+                            whileHover={{ x: 0, opacity: 1 }}
+                            className="text-2xl text-green-600"
+                          >
+                            →
+                          </motion.span>
+                        </div>
+                      </Link>
+                    </motion.div>
+                  )
                 ))}
               </nav>
 

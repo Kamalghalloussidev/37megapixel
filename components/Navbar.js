@@ -2,11 +2,14 @@
 
 import { motion, useScroll, useTransform } from 'framer-motion'
 import { useState, useEffect } from 'react'
+import Link from 'next/link'
+import { usePathname } from 'next/navigation'
 import FullscreenMenu from './FullscreenMenu'
 
 export default function Navbar() {
   const [isScrolled, setIsScrolled] = useState(false)
   const [menuOpen, setMenuOpen] = useState(false)
+  const pathname = usePathname()
   const { scrollY } = useScroll()
   const backgroundColor = useTransform(
     scrollY,
@@ -23,11 +26,12 @@ export default function Navbar() {
   }, [])
 
   const menuItems = [
-    { label: 'Prestations', href: '#services' },
-    { label: 'Portfolio', href: '#portfolio' },
-    { label: 'À propos', href: '#propos' },
-    { label: 'Tarifs', href: '#tarifs' },
-    { label: 'Contact', href: '#contact' }
+    { label: 'Prestations', href: '/#services', isAnchor: true },
+    { label: 'Portfolio', href: '/#portfolio', isAnchor: true },
+    { label: 'Réalisations', href: '/realisations', isAnchor: false },
+    { label: 'Studio', href: '/studio', isAnchor: false },
+    { label: 'Tarifs', href: '/#tarifs', isAnchor: true },
+    { label: 'Contact', href: '/contact', isAnchor: false }
   ]
 
   return (
@@ -41,19 +45,20 @@ export default function Navbar() {
         <div className="max-w-7xl mx-auto px-6 lg:px-12">
           <div className="flex items-center justify-between h-20 lg:h-24">
             {/* Logo */}
-            <motion.a
-              href="#hero"
+            <motion.div
               initial={{ opacity: 0, x: -20 }}
               animate={{ opacity: 1, x: 0 }}
               transition={{ duration: 0.6, delay: 0.2 }}
               className="flex items-center"
             >
-              <img 
-                src="/assets/logo-transparent.png" 
-                alt="37 MEGAPIXELS" 
-                className="h-16 sm:h-20 md:h-24 lg:h-28 xl:h-32 w-auto"
-              />
-            </motion.a>
+              <Link href="/">
+                <img 
+                  src="/assets/logo-transparent.png" 
+                  alt="37 MEGAPIXELS" 
+                  className="h-16 sm:h-20 md:h-24 lg:h-28 xl:h-32 w-auto cursor-pointer"
+                />
+              </Link>
+            </motion.div>
 
             {/* Menu Desktop */}
             <motion.div
@@ -63,20 +68,30 @@ export default function Navbar() {
               className="hidden lg:flex items-center space-x-8 xl:space-x-12"
             >
               {menuItems.map((item) => (
-                <a
-                  key={item.href}
-                  href={item.href}
-                  className="text-sm xl:text-base font-medium hover:text-green-600 transition-colors duration-300"
-                >
-                  {item.label}
-                </a>
+                item.isAnchor ? (
+                  <a
+                    key={item.href}
+                    href={item.href}
+                    className="text-sm xl:text-base font-medium hover:text-green-600 transition-colors duration-300"
+                  >
+                    {item.label}
+                  </a>
+                ) : (
+                  <Link
+                    key={item.href}
+                    href={item.href}
+                    className="text-sm xl:text-base font-medium hover:text-green-600 transition-colors duration-300"
+                  >
+                    {item.label}
+                  </Link>
+                )
               ))}
-              <a
-                href="#contact"
+              <Link
+                href="/contact"
                 className="px-6 py-3 bg-green-600 text-white font-semibold hover:bg-green-700 transition-colors duration-300"
               >
                 Réserver
-              </a>
+              </Link>
             </motion.div>
 
             {/* Menu Burger */}
